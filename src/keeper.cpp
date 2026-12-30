@@ -843,12 +843,12 @@ QJsonObject Keeper::exported() const
     for (const Countdown &timer : m.timers)
         if (!timer.once)
             timers << QJsonObject{{u"id"_s, timer.id}, {u"label"_s, timer.label}, {u"sound"_s, timer.sound}, {u"length"_s, timer.length}};
-    return {{u"app"_s, u"vitro-clock"_s}, {u"version"_s, 1}, {u"alarms"_s, alarms}, {u"timers"_s, timers}, {u"cities"_s, QJsonArray::fromStringList(m.cities)}};
+    return {{u"app"_s, u"waldrich-clock"_s}, {u"version"_s, 1}, {u"alarms"_s, alarms}, {u"timers"_s, timers}, {u"cities"_s, QJsonArray::fromStringList(m.cities)}};
 }
 
 QJsonObject Keeper::import(const QJsonObject &file, bool replace)
 {
-    if (file.value("app"_L1).toString() != "vitro-clock"_L1 || !file.value("alarms"_L1).isArray())
+    if (file.value("app"_L1).toString() != "waldrich-clock"_L1 || !file.value("alarms"_L1).isArray())
         return {{u"problem"_s, u"file"_s}};
     // read whole first, so that a bad one changes nothing
     QList<Alarm> alarms;

@@ -27,7 +27,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: pages.find(p => p.key === page).name + " — Vitro Clock"
+    title: pages.find(p => p.key === page).name + " — Clock"
     width: 940
     height: 640
     minimumWidth: 340

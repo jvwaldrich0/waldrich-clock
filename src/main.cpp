@@ -17,7 +17,7 @@ using namespace Qt::StringLiterals;
 class Door : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroClock.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Clock.Window")
 
 public:
     using QObject::QObject;
@@ -32,17 +32,17 @@ Q_SIGNALS:
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
-    app.setOrganizationName(u"vitro-clock"_s);
-    app.setApplicationName(u"vitro-clock"_s);
+    app.setOrganizationName(u"waldrich-clock"_s);
+    app.setApplicationName(u"waldrich-clock"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Clock"_s);
+    app.setApplicationDisplayName(u"Clock"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-clock_en.qm"_s)) // "1 lap", "2 laps"
+    if (plurals.load(u":/i18n/waldrich-clock_en.qm"_s)) // "1 lap", "2 laps"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-clock"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-clock"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -64,7 +64,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"clock"_s, QVariant::fromValue(&clock)}});
-    engine.loadFromModule("VitroClock", "Main");
+    engine.loadFromModule("WaldrichClock", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     QObject::connect(&door, &Door::asked, &app, [&] { QMetaObject::invokeMethod(engine.rootObjects().constFirst(), "come"); });

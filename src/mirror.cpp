@@ -166,8 +166,8 @@ QVariantMap Mirror::look(const QUrl &from)
         return {{u"problem"_s, tr("The file couldn't be read: %1").arg(file.errorString())}};
     const QByteArray all = file.read(Most + 1);
     const QJsonObject what = all.size() > Most ? QJsonObject() : QJsonDocument::fromJson(all).object();
-    if (what.value("app"_L1).toString() != "vitro-clock"_L1)
-        return {{u"problem"_s, tr("This isn't a file of Vitro Clock.")}};
+    if (what.value("app"_L1).toString() != "waldrich-clock"_L1)
+        return {{u"problem"_s, tr("This isn't a file of Waldrich Clock.")}};
     m_file = QString::fromUtf8(all);
     return {{u"alarms"_s, what.value("alarms"_L1).toArray().size()}, {u"timers"_s, what.value("timers"_L1).toArray().size()}, {u"cities"_s, what.value("cities"_L1).toArray().size()}};
 }
@@ -179,7 +179,7 @@ void Mirror::bring(bool replace)
         if (reply.type() != QDBusMessage::ReplyMessage)
             return;
         if (what.contains(u"problem"_s))
-            what[u"problem"_s] = what[u"problem"_s] == u"disk"_s ? tr("Nothing was changed: it couldn't be saved.") : tr("This isn't a whole file of Vitro Clock. Nothing was changed.");
+            what[u"problem"_s] = what[u"problem"_s] == u"disk"_s ? tr("Nothing was changed: it couldn't be saved.") : tr("This isn't a whole file of Waldrich Clock. Nothing was changed.");
         Q_EMIT imported(what);
     });
 }

@@ -84,7 +84,7 @@ void Sound::start(const QString &name, bool once)
         bool told = false;
         while (*go) {
             int error = 0;
-            pa_simple *out = pa_simple_new(nullptr, "Vitro Clock", PA_STREAM_PLAYBACK, nullptr, "Alarm", &spec, nullptr, &buffer, &error);
+            pa_simple *out = pa_simple_new(nullptr, "Clock", PA_STREAM_PLAYBACK, nullptr, "Alarm", &spec, nullptr, &buffer, &error);
             if (!out) { // it isn't there yet, or starts again
                 if (!std::exchange(told, true))
                     qWarning("No sound: %s", pa_strerror(error));

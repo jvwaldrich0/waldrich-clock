@@ -17,7 +17,7 @@ Sheet {
 
     function save() {
         out.active = true;
-        out.item.selectedFile = documents + "/vitro-clock-" + Qt.formatDate(new Date(), "yyyy-MM-dd") + ".json";
+        out.item.selectedFile = documents + "/waldrich-clock-" + Qt.formatDate(new Date(), "yyyy-MM-dd") + ".json";
         out.item.open();
     }
     function load() { from.active = true; from.item.open(); }
@@ -35,7 +35,7 @@ Sheet {
     Loader { // made when it is needed: the dialog of KDE takes a while
         id: out
         active: false
-        sourceComponent: FileDialog { currentFolder: sheet.documents; title: qsTr("Export"); fileMode: FileDialog.SaveFile; defaultSuffix: "json"; nameFilters: [qsTr("Vitro Clock (*.json)")]; onAccepted: sheet.app.clock.exportTo(selectedFile) }
+        sourceComponent: FileDialog { currentFolder: sheet.documents; title: qsTr("Export"); fileMode: FileDialog.SaveFile; defaultSuffix: "json"; nameFilters: [qsTr("Clock (*.json)")]; onAccepted: sheet.app.clock.exportTo(selectedFile) }
     }
     Loader {
         id: from
@@ -43,7 +43,7 @@ Sheet {
         sourceComponent: FileDialog {
             currentFolder: sheet.documents
             title: qsTr("Import")
-            nameFilters: [qsTr("Vitro Clock (*.json)")]
+            nameFilters: [qsTr("Clock (*.json)")]
             onAccepted: {
                 const found = sheet.app.clock.look(selectedFile);
                 if (found.problem)
