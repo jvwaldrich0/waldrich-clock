@@ -75,9 +75,9 @@ claude mcp add --scope user waldrich-clock -- ~/.local/bin/waldrich-clockd --mcp
 
 It opens no port and needs no key, but what the assistant reads goes to whoever runs it.
 
-### Dynamic Island
+### Waldrich Island
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) shows the same timers and rings with *Snooze* and *Stop*. This is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/55), not in a release yet.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) shows the same timers and rings with *Snooze* and *Stop*. This is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/55), not in a release yet.
 
 ## How light
 
