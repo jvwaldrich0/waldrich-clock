@@ -131,8 +131,8 @@
     <message>
         <location filename="../qml/ImportSheet.qml" line="38"/>
         <location filename="../qml/ImportSheet.qml" line="46"/>
-        <source>Vitro Clock (*.json)</source>
-        <translation>Vitro Clock (*.json)</translation>
+        <source>Waldrich Clock (*.json)</source>
+        <translation>Waldrich Clock (*.json)</translation>
     </message>
     <message>
         <location filename="../qml/ImportSheet.qml" line="60"/>
@@ -307,8 +307,8 @@
     </message>
     <message>
         <location filename="../src/mirror.cpp" line="170"/>
-        <source>This isn&apos;t a file of Vitro Clock.</source>
-        <translation>Este não é um arquivo do Vitro Clock.</translation>
+        <source>This isn&apos;t a file of Waldrich Clock.</source>
+        <translation>Este não é um arquivo do Waldrich Clock.</translation>
     </message>
     <message>
         <location filename="../src/mirror.cpp" line="182"/>
@@ -317,8 +317,8 @@
     </message>
     <message>
         <location filename="../src/mirror.cpp" line="182"/>
-        <source>This isn&apos;t a whole file of Vitro Clock. Nothing was changed.</source>
-        <translation>Este não é um arquivo completo do Vitro Clock. Nada foi alterado.</translation>
+        <source>This isn&apos;t a whole file of Waldrich Clock. Nothing was changed.</source>
+        <translation>Este não é um arquivo completo do Waldrich Clock. Nada foi alterado.</translation>
     </message>
 </context>
 <context>
@@ -490,8 +490,8 @@
     </message>
     <message>
         <location filename="../src/ringer.cpp" line="53"/>
-        <source>The file was damaged and there was no copy yet. It is still in the folder of Vitro Clock.</source>
-        <translation>O arquivo estava danificado e ainda não havia cópia. Ele continua na pasta do Vitro Clock.</translation>
+        <source>The file was damaged and there was no copy yet. It is still in the folder of Waldrich Clock.</source>
+        <translation>O arquivo estava danificado e ainda não havia cópia. Ele continua na pasta do Waldrich Clock.</translation>
     </message>
     <message>
         <location filename="../src/ringer.cpp" line="99"/>
@@ -677,8 +677,8 @@
     </message>
     <message>
         <location filename="../qml/Say.qml" line="79"/>
-        <source>The file with your alarms was damaged, and there was no copy yet. It is still in the folder of Vitro Clock.</source>
-        <translation>O arquivo com seus alarmes estava danificado, e ainda não havia cópia. Ele continua na pasta do Vitro Clock.</translation>
+        <source>The file with your alarms was damaged, and there was no copy yet. It is still in the folder of Waldrich Clock.</source>
+        <translation>O arquivo com seus alarmes estava danificado, e ainda não havia cópia. Ele continua na pasta do Waldrich Clock.</translation>
     </message>
 </context>
 <context>

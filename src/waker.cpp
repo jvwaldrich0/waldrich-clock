@@ -42,9 +42,9 @@ void Waker::next()
     if (!m_ours || m_run.state() != QProcess::NotRunning || m_wanted == m_set)
         return;
     m_set = m_wanted;
-    QString what = u"systemctl --user stop vitro-clock.timer 2> /dev/null; "_s;
+    QString what = u"systemctl --user stop waldrich-clock.timer 2> /dev/null; "_s;
     if (m_set > 0)
-        what += u"exec systemd-run --user --quiet --unit=vitro-clock --on-calendar=@%1 --timer-property=WakeSystem=yes --timer-property=AccuracySec=1us --timer-property=RemainAfterElapse=no"_s.arg(m_set);
+        what += u"exec systemd-run --user --quiet --unit=waldrich-clock --on-calendar=@%1 --timer-property=WakeSystem=yes --timer-property=AccuracySec=1us --timer-property=RemainAfterElapse=no"_s.arg(m_set);
     else
         what += u"exit 0"_s;
     m_run.start(u"/bin/sh"_s, {u"-c"_s, what});

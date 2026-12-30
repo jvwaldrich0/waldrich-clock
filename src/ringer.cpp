@@ -50,7 +50,7 @@ Ringer::Ringer(Keeper *keeper, QObject *parent)
         else if (notice.kind == "recovered"_L1)
             tell(tr("Your alarms come from a copy"), tr("The file was damaged. The copy is of %1: see if all of them are there.").arg(QLocale().toString(when, QLocale::ShortFormat)));
         else
-            tell(tr("Your alarms were lost"), tr("The file was damaged and there was no copy yet. It is still in the folder of Vitro Clock."));
+            tell(tr("Your alarms were lost"), tr("The file was damaged and there was no copy yet. It is still in the folder of Waldrich Clock."));
     });
 }
 
@@ -109,8 +109,8 @@ void Ringer::send(const QString &title, const QString &text, const QStringList &
 {
     // urgent ones are shown with Do Not Disturb too, and stay until they are answered
     auto call = QDBusMessage::createMethodCall(Name, Path, Name, u"Notify"_s);
-    const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(urgent ? 2 : 1))}, {u"suppress-sound"_s, true}, {u"resident"_s, urgent}, {u"category"_s, u"x-vitro.clock"_s}};
-    call << u"Vitro Clock"_s << 0u << QStringLiteral(APP_ID) << title << text.toHtmlEscaped() << actions << hints << (urgent ? 0 : -1);
+    const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(urgent ? 2 : 1))}, {u"suppress-sound"_s, true}, {u"resident"_s, urgent}, {u"category"_s, u"x-waldrich.clock"_s}};
+    call << u"Clock"_s << 0u << QStringLiteral(APP_ID) << title << text.toHtmlEscaped() << actions << hints << (urgent ? 0 : -1);
     auto *watch = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 5000), this);
     connect(watch, &QDBusPendingCallWatcher::finished, this, [this, watch, id, urgent] {
         const QDBusPendingReply<uint> reply = *watch;

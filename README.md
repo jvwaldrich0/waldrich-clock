@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Clock
+# Waldrich Clock
 
 **Alarms, timers, a stopwatch and the time in other cities. They ring with the window closed, in dark and light glass, for KDE Plasma 6.**
 
@@ -27,7 +27,7 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro). It works with
 
 ## When it rings, and when it can't
 
-The alarms aren't kept by the window but by a small service of your user, `vitro-clockd`. It starts with the session.
+The alarms aren't kept by the window but by a small service of your user, `waldrich-clockd`. It starts with the session.
 
 | The computer is | |
 |---|---|
@@ -56,28 +56,28 @@ This was tested in a virtual machine, with real suspends: it woke up and rang on
 
 ## Your data
 
-Everything stays in `~/.local/share/vitro-clock/`: `clock.json`, a twin of it, and in `backups/` one copy for each of the last 14 days it was used. A change is confirmed only after it is on the disk. If the file ever breaks, the service puts it aside, goes on from the last good copy and tells you.
+Everything stays in `~/.local/share/waldrich-clock/`: `clock.json`, a twin of it, and in `backups/` one copy for each of the last 14 days it was used. A change is confirmed only after it is on the disk. If the file ever breaks, the service puts it aside, goes on from the last good copy and tells you.
 
 *Preferences → Export* and *Import* take the alarms to a file and back. An import adds what is missing, or replaces everything after making a copy.
 
 ```sh
-systemctl --user status vitro-clock    # is it running
-journalctl --user -u vitro-clock       # what it said
+systemctl --user status waldrich-clock    # is it running
+journalctl --user -u waldrich-clock       # what it said
 ```
 
 ### Claude and other assistants
 
-`vitro-clockd --mcp` is a local [MCP](https://modelcontextprotocol.io) server. It reads your alarms, timers and cities, and can't change them. For Claude Code:
+`waldrich-clockd --mcp` is a local [MCP](https://modelcontextprotocol.io) server. It reads your alarms, timers and cities, and can't change them. For Claude Code:
 
 ```sh
-claude mcp add --scope user vitro-clock -- ~/.local/bin/vitro-clockd --mcp
+claude mcp add --scope user waldrich-clock -- ~/.local/bin/waldrich-clockd --mcp
 ```
 
 It opens no port and needs no key, but what the assistant reads goes to whoever runs it.
 
-### Dynamic Island
+### Waldrich Island
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) shows the same timers and rings with *Snooze* and *Stop*. This is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/55), not in a release yet.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) shows the same timers and rings with *Snooze* and *Stop*. This is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/55), not in a release yet.
 
 ## How light
 
@@ -102,8 +102,8 @@ You need Qt 6.9 or later, KWindowSystem 6, the client library of PulseAudio (it 
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem libpulse
-git clone https://github.com/jvwaldrich0/vitro-clock
-cd vitro-clock
+git clone https://github.com/jvwaldrich0/waldrich-clock
+cd waldrich-clock
 ./install.sh
 ```
 
@@ -133,7 +133,7 @@ Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12, systemd 26
 - Tested on X11 and on Wayland (KWin), in virtual screens.
 - Not tried: waking up a real computer, ringing behind a locked screen, real speakers and headphones, a real graphics card, a screen reader.
 
-The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_clock vitro-clockd && ctest --test-dir build`. They need python-gobject, make no sound and show nothing.
+The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_clock waldrich-clockd && ctest --test-dir build`. They need python-gobject, make no sound and show nothing.
 
 ## License
 

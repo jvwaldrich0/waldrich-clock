@@ -7,13 +7,13 @@
 
 #include <QDBusContext>
 
-// The clock on the session bus, for the window and for other programs, like Dynamic Island.
+// The clock on the session bus, for the window and for other programs, like Waldrich Island.
 // What it answers to a change is already on the disk; if it couldn't be written it answers with an error, and nothing changed.
 // Moments of what counts time are ms of CLOCK_BOOTTIME, the others are ms since 1970.
 class Service : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroClock")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Clock")
 
 public:
     Service(Keeper *keeper, Ringer *ringer, Waker *waker, QObject *parent = nullptr);

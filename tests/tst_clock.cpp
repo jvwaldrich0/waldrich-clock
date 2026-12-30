@@ -1040,11 +1040,11 @@ void TestClock::importRubbish_data()
     QTest::addColumn<QByteArray>("json");
     QTest::newRow("nothing") << QByteArray();
     QTest::newRow("other") << QByteArray(R"({"tasks": []})");
-    QTest::newRow("no list") << QByteArray(R"({"app": "vitro-clock", "alarms": 3})");
-    QTest::newRow("no time") << QByteArray(R"({"app": "vitro-clock", "alarms": [{"id": "a", "days": [1]}]})");
-    QTest::newRow("id") << QByteArray(R"({"app": "vitro-clock", "alarms": [{"id": "../a", "time": "07:00", "days": [1]}]})");
-    QTest::newRow("timer") << QByteArray(R"({"app": "vitro-clock", "alarms": [], "timers": [{"id": "a", "length": 1e300}]})");
-    QByteArray many = R"({"app": "vitro-clock", "alarms": [)";
+    QTest::newRow("no list") << QByteArray(R"({"app": "waldrich-clock", "alarms": 3})");
+    QTest::newRow("no time") << QByteArray(R"({"app": "waldrich-clock", "alarms": [{"id": "a", "days": [1]}]})");
+    QTest::newRow("id") << QByteArray(R"({"app": "waldrich-clock", "alarms": [{"id": "../a", "time": "07:00", "days": [1]}]})");
+    QTest::newRow("timer") << QByteArray(R"({"app": "waldrich-clock", "alarms": [], "timers": [{"id": "a", "length": 1e300}]})");
+    QByteArray many = R"({"app": "waldrich-clock", "alarms": [)";
     for (int i = 0; i < 5000; ++i)
         many += QByteArray(i ? "," : "") + R"({"id":"a)" + QByteArray::number(i) + R"(","time":"07:00","days":[1]})";
     QTest::newRow("too many") << many + "]}";

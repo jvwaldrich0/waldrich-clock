@@ -76,6 +76,6 @@ QtObject {
     function notice(notice, now) {
         const at = (when(notice.at, now) === qsTr("Today") ? "" : when(notice.at, now) + ", ") + time(notice.at), name = notice.label ? notice.label + ", " + at : at;
         return ({ missed: qsTr("Missed: %1. The computer was asleep or off.").arg(name), unanswered: qsTr("Nobody stopped it: %1. It rang for 10 minutes.").arg(name),
-            recovered: qsTr("The file with your alarms was damaged. These come from a copy of %1: see if all of them are here.").arg(at), reset: qsTr("The file with your alarms was damaged, and there was no copy yet. It is still in the folder of Vitro Clock.") })[notice.kind] ?? "";
+            recovered: qsTr("The file with your alarms was damaged. These come from a copy of %1: see if all of them are here.").arg(at), reset: qsTr("The file with your alarms was damaged, and there was no copy yet. It is still in the folder of Clock.") })[notice.kind] ?? "";
     }
 }
