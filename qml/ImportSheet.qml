@@ -59,7 +59,7 @@ Sheet {
         lineHeight: 1.12
         text: qsTr("Adding keeps what is here and brings only what is missing.") + (sheet.some ? " " + qsTr("Replacing takes everything from here out, after a copy of it.") : "")
         color: Theme.text
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
     }
     buttons: [
         PillButton { primary: true; text: qsTr("Add to mine"); onClicked: sheet.bring(false) },

@@ -5,8 +5,8 @@ import QtQuick
 Flickable {
     id: tiles
     property int count: 0
-    property int least: 250 // width of a card
-    property int tall: 116
+    property int least: 50 + Theme.px(200) // width of a card
+    property int tall: Theme.px(116)
     property Component card // gets an index
     property alias head: top.data
     acceptedButtons: Qt.NoButton

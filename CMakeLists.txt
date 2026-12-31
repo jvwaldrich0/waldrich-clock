@@ -11,6 +11,7 @@ endif()
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS DBus Quick Svg Widgets LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
@@ -25,12 +26,12 @@ file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
 set_source_files_properties(qml/Theme.qml qml/Say.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_executable(waldrich-clock src/main.cpp)
 qt_add_qml_module(waldrich-clock URI WaldrichClock
-    SOURCES src/mirror.h src/mirror.cpp src/dial.h src/dial.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES src/mirror.h src/mirror.cpp src/dial.h src/dial.cpp src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
 target_include_directories(waldrich-clock PRIVATE src)
 target_compile_definitions(waldrich-clock PRIVATE ${DEFINITIONS})
 target_compile_options(waldrich-clock PRIVATE ${OPTIONS})
-target_link_libraries(waldrich-clock PRIVATE Qt6::DBus Qt6::Quick Qt6::Svg Qt6::Widgets KF6::WindowSystem)
+target_link_libraries(waldrich-clock PRIVATE Qt6::DBus Qt6::Quick Qt6::Svg Qt6::Widgets KF6::ConfigCore KF6::WindowSystem)
 qt_add_resources(waldrich-clock "icon" PREFIX "/" BASE data FILES data/icon.svg)
 
 # the service, without anything of the screen
@@ -53,6 +54,11 @@ if(TARGET Qt6::Test)
     add_test(NAME clock COMMAND tst_clock)
     add_test(NAME service COMMAND python3 ${CMAKE_SOURCE_DIR}/tests/service.py $<TARGET_FILE:waldrich-clockd>)
     set_tests_properties(clock service PROPERTIES TIMEOUT 120)
+    qt_add_executable(tst_look EXCLUDE_FROM_ALL tests/tst_look.cpp src/desktop.h src/desktop.cpp)
+    target_include_directories(tst_look PRIVATE src)
+    target_compile_options(tst_look PRIVATE -Wall -Wextra)
+    target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
 endif()
 
 configure_file(data/waldrich-clock.desktop.in ${APP_ID}.desktop @ONLY)

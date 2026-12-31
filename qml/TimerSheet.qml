@@ -12,7 +12,7 @@ Sheet {
     property string sound: "marimba"
     readonly property int length: ((h * 60 + m) * 60 + s) * 1000
     glyph: "timer"
-    cardWidth: 430
+    cardWidth: Theme.px(430)
     light: true
     title: key ? qsTr("Timer") : qsTr("New timer")
     first: minutes
@@ -45,7 +45,7 @@ Sheet {
         component Colon: Text { height: minutes.size * 1.38; verticalAlignment: Text.AlignVCenter; text: ":"; color: Theme.dim; font.pixelSize: minutes.size * 0.8; font.weight: Font.Light }
         Spin { label: qsTr("Hours"); to: 99; value: sheet.h; onMoved: value => sheet.h = value; after: minutes; size: minutes.size }
         Colon {}
-        Spin { id: minutes; size: sheet.width < 380 ? 44 : 54; label: qsTr("Minutes"); value: sheet.m; onMoved: value => sheet.m = value; after: seconds }
+        Spin { id: minutes; size: Theme.px(sheet.width < Theme.px(380) ? 44 : 54); label: qsTr("Minutes"); value: sheet.m; onMoved: value => sheet.m = value; after: seconds }
         Colon {}
         Spin { id: seconds; size: minutes.size; label: qsTr("Seconds"); value: sheet.s; onMoved: value => sheet.s = value }
     }
