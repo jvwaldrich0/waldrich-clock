@@ -98,10 +98,10 @@ Your own sound files, a volume of its own, alarms on a date or every other week,
 
 ## Install
 
-You need Qt 6.9 or later, KWindowSystem 6, the client library of PulseAudio (it works with PipeWire), CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later, KConfig and KWindowSystem 6, the client library of PulseAudio (it works with PipeWire), CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem libpulse
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem libpulse
 git clone https://github.com/jvwaldrich0/waldrich-clock
 cd waldrich-clock
 ./install.sh

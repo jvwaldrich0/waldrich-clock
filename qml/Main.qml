@@ -8,8 +8,8 @@ Window {
     required property var clock // Mirror
     readonly property var state: clock.state
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 660 // the pages are below, not beside
-    readonly property int sideWidth: compact ? 0 : 214
+    readonly property bool compact: width < Theme.px(660) // the pages are below, not beside
+    readonly property int sideWidth: compact ? 0 : Theme.px(214)
     readonly property bool seen: visible && visibility !== Window.Minimized
     readonly property bool sheetOpen: rings.open || [alarmSheet, timerSheet, preferences, files, picker].some(s => s.open)
 
@@ -30,8 +30,8 @@ Window {
     title: pages.find(p => p.key === page).name + " — Clock"
     width: 940
     height: 640
-    minimumWidth: 340
-    minimumHeight: 560
+    minimumWidth: Math.max(340, Theme.px(340))
+    minimumHeight: Math.max(560, Math.min(Theme.px(560), Screen.desktopAvailableHeight * 0.9))
     visible: true
     Settings { property alias page: window.page }
 
@@ -111,7 +111,7 @@ Window {
     function saveFile() { files.save(); }
     function loadFile() { files.load(); }
 
-    Component.onCompleted: { Theme.pace = clock.pace; Theme.weekStart = clock.weekStart; tick(); }
+    Component.onCompleted: { Theme.weekStart = clock.weekStart; tick(); }
     Connections { target: window.clock; function onFailed(text) { window.toast(text, "error"); } }
     Frame { id: frame; window: window; radius: 12 }
 
@@ -180,7 +180,7 @@ Window {
         visible: !window.compact
         enabled: !window.sheetOpen // or Tab would leave the sheet
         x: 9
-        y: 52
+        y: 38 + Theme.px(14)
         width: window.sideWidth - 18
         spacing: 3
         Repeater {
@@ -188,10 +188,10 @@ Window {
             Entry {
                 id: wide
                 width: parent.width
-                height: 36
-                Glyph { x: 11; anchors.verticalCenter: parent.verticalCenter; size: 18; name: wide.target.glyph; color: wide.on ? Theme.accent : Theme.dim }
-                Text { x: 38; anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - beside.width - 14; elide: Text.ElideRight; text: wide.target.name; color: Theme.text; font.pixelSize: 13; font.weight: wide.on ? Font.DemiBold : Font.Normal }
-                Text { id: beside; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } text: wide.target.note; color: Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
+                height: Theme.px(36)
+                Glyph { x: 11; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(18); name: wide.target.glyph; color: wide.on ? Theme.accent : Theme.dim }
+                Text { x: 20 + Theme.px(18); anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - beside.width - 14; elide: Text.ElideRight; text: wide.target.name; color: Theme.text; font.pixelSize: Theme.px(13); font.weight: wide.on ? Font.DemiBold : Font.Normal }
+                Text { id: beside; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } text: wide.target.note; color: Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 }) }
             }
         }
     }
@@ -200,16 +200,16 @@ Window {
         visible: window.compact
         enabled: !window.sheetOpen
         anchors { bottom: parent.bottom; bottomMargin: 8; horizontalCenter: parent.horizontalCenter }
-        height: 50
+        height: Theme.px(50)
         spacing: 4
         Repeater {
             model: window.pages.length
             Entry {
                 id: narrow
-                width: Math.min(120, (window.width - 28) / 4)
-                height: 50
-                Glyph { anchors.horizontalCenter: parent.horizontalCenter; y: 7; size: 20; name: narrow.target.glyph; color: narrow.on ? Theme.accent : Theme.dim }
-                Text { width: parent.width - 6; x: 3; y: 30; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: narrow.target.note || narrow.target.short || narrow.target.name; color: narrow.on ? Theme.text : Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
+                width: Math.min(Theme.px(120), (window.width - 28) / 4)
+                height: Theme.px(50)
+                Glyph { anchors.horizontalCenter: parent.horizontalCenter; y: Theme.px(7); size: Theme.px(20); name: narrow.target.glyph; color: narrow.on ? Theme.accent : Theme.dim }
+                Text { width: parent.width - 6; x: 3; y: Theme.px(30); horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: narrow.target.note || narrow.target.short || narrow.target.name; color: narrow.on ? Theme.text : Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 }) }
             }
         }
     }
@@ -217,13 +217,13 @@ Window {
     Item {
         id: main
         enabled: !window.sheetOpen
-        anchors { fill: parent; leftMargin: window.sideWidth + (window.compact ? 16 : 24); rightMargin: window.compact ? 16 : 22; topMargin: 12; bottomMargin: window.compact ? 66 : 14 }
-        Text { x: window.compact ? 72 : 0; height: 30; verticalAlignment: Text.AlignVCenter; text: window.pages.find(p => p.key === window.page).name; color: Theme.text; font.pixelSize: 17; font.weight: Font.DemiBold }
+        anchors { fill: parent; leftMargin: window.sideWidth + (window.compact ? 16 : 24); rightMargin: window.compact ? 16 : 22; topMargin: 12; bottomMargin: window.compact ? 16 + below.height : 14 }
+        Text { x: window.compact ? 72 : 0; height: Theme.px(30); verticalAlignment: Text.AlignVCenter; text: window.pages.find(p => p.key === window.page).name; color: Theme.text; font.pixelSize: Theme.px(17); font.weight: Font.DemiBold }
         Row {
             anchors.right: parent.right
             y: 1
             spacing: 4
-            GlyphButton { visible: window.page !== "stopwatch"; glyph: "add"; size: 21; tint: Theme.accent; label: window.page === "alarms" ? qsTr("New alarm") : window.page === "timers" ? qsTr("New timer") : qsTr("Add a city"); onClicked: window.add() }
+            GlyphButton { visible: window.page !== "stopwatch"; glyph: "add"; size: Theme.px(21); tint: Theme.accent; label: window.page === "alarms" ? qsTr("New alarm") : window.page === "timers" ? qsTr("New timer") : qsTr("Add a city"); onClicked: window.add() }
             GlyphButton { glyph: "settings"; label: qsTr("Preferences"); onClicked: preferences.open = true }
         }
         Rectangle { // what was missed, until it is read
@@ -232,7 +232,7 @@ Window {
             readonly property bool shown: notices.length > 0
             property string words
             onNoticesChanged: if (shown) words = notices.slice(0, 3).map(n => Say.notice(n, window.now)).join("\n") + (notices.length > 3 ? "\n" + qsTr("And %n more.", "", notices.length - 3) : "")
-            y: 40
+            y: 10 + Theme.px(30)
             width: parent.width
             height: shown ? said.height + 20 : 0
             Behavior on height { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } }
@@ -243,8 +243,8 @@ Window {
             border.color: Qt.alpha(Theme.warning, 0.35)
             Accessible.role: Accessible.AlertMessage
             Accessible.name: words
-            Glyph { x: 12; y: 10; size: 18; name: "warning"; color: Theme.warning }
-            Text { id: said; x: 40; y: 10; width: parent.width - 84; wrapMode: Text.Wrap; lineHeight: 1.12; text: bar.words; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
+            Glyph { x: 12; y: 10; size: Theme.px(18); name: "warning"; color: Theme.warning }
+            Text { id: said; x: 22 + Theme.px(18); y: 10; width: parent.width - x - 16 - Theme.px(28); wrapMode: Text.Wrap; lineHeight: 1.12; text: bar.words; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
             GlyphButton { anchors { right: parent.right; rightMargin: 6 } y: 5; glyph: "close"; label: qsTr("I saw it"); onClicked: window.clock.clearNotices() }
         }
         Item {
@@ -263,9 +263,9 @@ Window {
             Component { id: worldPage; World { app: window } }
         }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 2.5 + Theme.px(15); window: window }
 
-    Toast { id: note; z: 30; lift: window.compact ? 72 : 24 }
+    Toast { id: note; z: 30; lift: window.compact ? 22 + below.height : 24 }
     AlarmSheet { id: alarmSheet; app: window }
     TimerSheet { id: timerSheet; app: window }
     PreferencesSheet { id: preferences; app: window }

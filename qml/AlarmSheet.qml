@@ -12,7 +12,7 @@ Sheet {
     property string sound: "dawn"
     readonly property string time: Say.pad(hour) + ":" + Say.pad(minute)
     glyph: "alarm"
-    cardWidth: 430
+    cardWidth: Theme.px(430)
     light: true
     title: key ? qsTr("Alarm") : qsTr("New alarm")
     subtitle: days.length ? Say.days(days) : qsTr("Rings once")
@@ -60,7 +60,7 @@ Sheet {
             spacing: 4
             Repeater {
                 model: 2
-                Chip { required property int index; enter: false; width: 46; text: Say.tail(index * 12); tint: Theme.accent; set: (sheet.hour >= 12) === (index === 1); onClicked: sheet.hour = sheet.hour % 12 + index * 12 }
+                Chip { required property int index; enter: false; width: Theme.px(46); text: Say.tail(index * 12); tint: Theme.accent; set: (sheet.hour >= 12) === (index === 1); onClicked: sheet.hour = sheet.hour % 12 + index * 12 }
             }
         }
     }
@@ -73,7 +73,7 @@ Sheet {
                 id: day
                 required property int modelData
                 readonly property bool on: sheet.days.includes(modelData)
-                width: Math.min(40, (sheet.width - 32 - 40 - 36) / 7)
+                width: Math.min(Theme.px(40), (sheet.width - 32 - 40 - 36) / 7)
                 height: width
                 radius: width / 2
                 color: on ? Theme.accent : over.containsMouse ? Theme.hover : Theme.action
@@ -87,7 +87,7 @@ Sheet {
                 Accessible.onPressAction: turn()
                 Keys.onSpacePressed: turn()
                 function turn() { sheet.days = on ? sheet.days.filter(d => d !== modelData) : [...sheet.days, modelData].sort(); }
-                Text { anchors.centerIn: parent; text: Say.dayName(day.modelData).slice(0, 3); color: day.on ? "#ffffff" : Theme.dim; font.pixelSize: 11; font.weight: Font.Medium }
+                Text { anchors.centerIn: parent; text: Say.dayName(day.modelData).slice(0, 3); color: day.on ? Theme.accentText : Theme.dim; font.pixelSize: Theme.px(11); font.weight: Font.Medium }
                 MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; onClicked: day.turn() }
             }
         }

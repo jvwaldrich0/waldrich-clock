@@ -11,7 +11,7 @@ Sheet {
     subtitle: "Clock " + Qt.application.version
     onAccepted: open = false
     onDismissed: app.rest()
-    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; color: Theme.dim; font.pixelSize: 12 }
+    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; color: Theme.dim; font.pixelSize: Theme.px(12) }
     component Group: Rectangle {
         default property alias content: inside.data
         width: parent.width
@@ -24,8 +24,8 @@ Sheet {
     Group {
         Item {
             width: parent.width
-            height: 30
-            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Snooze"); color: Theme.text; font.pixelSize: 13 }
+            height: Theme.px(30)
+            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Snooze"); color: Theme.text; font.pixelSize: Theme.px(13) }
             Row {
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                 spacing: 6
@@ -39,8 +39,8 @@ Sheet {
     Group {
         Item {
             width: parent.width
-            height: 26
-            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Wake from sleep"); color: Theme.text; font.pixelSize: 13 }
+            height: Theme.px(26)
+            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Wake from sleep"); color: Theme.text; font.pixelSize: Theme.px(13) }
             Toggle { anchors { right: parent.right; verticalCenter: parent.verticalCenter } enabled: sheet.app.state.wake === true; on: enabled && sheet.settings.wake; label: qsTr("Wake from sleep"); onToggled: on => sheet.app.clock.tell("SetSettings", { wake: on }) }
         }
         Words { text: sheet.app.state.wake ? qsTr("For alarms and timers, if the computer can do it. It can't when it is off or hibernates. What was due in the last 10 minutes rings when it is back, and before that you are told.") : qsTr("The system doesn't allow it here. What was due in the last 10 minutes rings when the computer is back, and before that you are told.") }

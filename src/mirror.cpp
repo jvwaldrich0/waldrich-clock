@@ -12,8 +12,6 @@
 #include <QJsonDocument>
 #include <QLocale>
 #include <QSaveFile>
-#include <QSettings>
-#include <QStandardPaths>
 #include <QTimeZone>
 #include <clocale>
 #include <ctime>
@@ -48,11 +46,6 @@ Mirror::Mirror(QObject *parent)
 int Mirror::weekStart() const
 {
     return QLocale(QString::fromLatin1(std::setlocale(LC_TIME, nullptr))).firstDayOfWeek();
-}
-
-qreal Mirror::pace() const
-{
-    return qBound(0.0, QSettings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + u"/kdeglobals"_s, QSettings::IniFormat).value(u"KDE/AnimationDurationFactor"_s, 1.0).toDouble(), 4.0);
 }
 
 double Mirror::boot() const

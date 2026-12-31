@@ -16,14 +16,12 @@ class Mirror : public QObject
     Q_PROPERTY(QVariantMap state READ state NOTIFY changed) // see Service::State()
     Q_PROPERTY(bool ready READ ready NOTIFY changed)
     Q_PROPERTY(int weekStart READ weekStart CONSTANT) // 1 is Monday
-    Q_PROPERTY(qreal pace READ pace CONSTANT) // of the animations, as set for the desktop: 0 is none
 
 public:
     explicit Mirror(QObject *parent = nullptr);
     QVariantMap state() const { return m_state; }
     bool ready() const { return !m_state.isEmpty(); }
     int weekStart() const;
-    qreal pace() const;
 
     Q_INVOKABLE double boot() const; // ms, the clock of the timers
     Q_INVOKABLE void act(const QString &method, const QString &what = {}); // one that takes an id or a word

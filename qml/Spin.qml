@@ -10,11 +10,11 @@ Item {
     property bool padded: true
     property bool round: true // after the last comes the first
     property string label
-    property real size: 54
+    property real size: Theme.px(54)
     property Item after // gets the keyboard after two digits
     signal moved(int value)
     implicitWidth: size * 1.36
-    implicitHeight: size * 1.38 + (name.visible ? 20 : 0)
+    implicitHeight: size * 1.38 + (name.visible ? 6 + Theme.px(14) : 0)
     function step(by) {
         const next = value + by, count = to - from + 1;
         moved(round ? (next - from + count * 100) % count + from : Math.max(from, Math.min(to, next)));
@@ -88,6 +88,6 @@ Item {
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
         text: spin.label
         color: Theme.dim
-        font.pixelSize: 11
+        font.pixelSize: Theme.px(11)
     }
 }
